@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mehfil judges' score</title>
+<meta name="description" content="Three judges score out of 10. One average is revealed.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#3c0510">
+<link rel="icon" href="../logo-small.webp">
+<style>
+@font-face{font-family:IS;src:url(../fonts/IS.woff2);font-display:swap}
+@font-face{font-family:MR;font-weight:500;src:url(../fonts/MR500.woff2);font-display:swap}
+@font-face{font-family:MR;font-weight:700;src:url(../fonts/MR700.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--ink:#f7f1f2;--soft:#e3c5ca;--gold:#e6d2b4;--red:#e80617}
+body{margin:0;min-height:100vh;background:#24040b radial-gradient(90% 60vh at 50% 0,#7a0a1c,#3c0510 60%,#24040b) no-repeat;color:var(--ink);font:500 17px/1.5 MR,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 20px;font-weight:700;touch-action:manipulation}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:1120px;margin:auto;padding:18px 16px 48px}
+header{text-align:center}header img{width:150px;height:auto;display:block;margin:0 auto 4px}
+h1,h2{font:400 clamp(34px,5vw,50px)/1.05 IS,serif;margin:0}
+.who{display:block;max-width:440px;margin:14px auto 20px;text-align:center;color:var(--soft);font-size:15px}
+.who input{display:block;width:100%;height:54px;margin-top:6px;border:2px solid #a34554;border-radius:14px;background:#24040b;text-align:center;font-size:20px;font-weight:700}
+.who input::placeholder{color:#b98a92;font-weight:500}
+#judges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.j{background:#fff6ea;color:#2a070d;border-radius:20px;padding:16px;min-height:204px;display:flex;flex-direction:column}
+.j h3{margin:0 0 10px;font:700 18px/1.3 MR}
+.n{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;flex:1}
+.n button{padding:0;min-height:52px;background:#f0dcc4;font-size:21px}
+.n button:hover{background:#a60019;color:#fff}
+.j.ok{background:#a60019;color:#fff;align-items:center;justify-content:center;text-align:center}
+.j.ok h3{margin:0}.j.ok p{font:400 42px/1.15 IS,serif;margin:2px 0 12px}
+.j.ok button{background:#7a0012;min-height:44px}
+.go{display:block;width:100%;max-width:440px;margin:20px auto 0;min-height:64px;border-radius:18px;background:var(--red);color:#fff;font-size:21px}
+.go:disabled{background:#5d1a26;color:#d9adb4;cursor:default;transform:none}
+#board{max-width:720px;margin:44px auto 0}
+.bh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ghost{background:none;box-shadow:inset 0 0 0 2px #a34554}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:34px minmax(0,1fr) auto 48px;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #7b2634;font-size:19px}
+li b{font:400 34px/1.1 IS,serif}li span:first-child{color:var(--soft)}li .nm{overflow-wrap:anywhere;font-weight:700}
+li.top{color:var(--gold)}li.top b{font-size:46px}
+li button{background:none;padding:0;font-size:24px;color:var(--soft)}
+#show{position:fixed;inset:0;z-index:5;background:#a60019 radial-gradient(circle at 50% 42%,#e80617,#a60019 45%,#4d0410);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
+#pn{font:400 clamp(34px,7vw,72px)/1.05 IS,serif;overflow-wrap:anywhere;max-width:100%}
+#big{font:400 clamp(170px,48vmin,460px)/.95 IS,serif;font-variant-numeric:tabular-nums;color:#fff}
+#out{font-size:clamp(18px,3vmin,30px);color:#ffe1d6}
+#line{font:400 clamp(26px,5vmin,52px)/1.15 IS,serif;color:var(--gold);margin:10px 0 26px;min-height:1.2em}
+#act{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#act button{background:#fff6ea;color:#7a0012;min-height:56px;font-size:18px}#act #fix{background:#6d0413;color:#fff}
+.wait #act{visibility:hidden}.wait #big{opacity:.75}.done #big{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6)}}
+i.c{position:absolute;top:-24px;width:12px;height:20px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media(max-width:760px){.go{position:sticky;bottom:12px;box-shadow:0 0 0 6px #24040b}#judges{grid-template-columns:1fr;gap:12px}.j{min-height:168px;padding:14px}header img{width:120px}.who{margin:10px auto 14px}.n button{min-height:48px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}i.c{display:none}}
+</style></head><body>
+<main id="main">
+<header><img src="../logo-small.webp" alt="Mehfil"><h1>Judges' score</h1></header>
+<label class="who">Who is performing?<input id="name" maxlength="30" autocomplete="off" placeholder="Player's name"></label>
+<section id="judges" aria-label="Judges"></section>
+<button class="go" id="go" disabled></button>
+<section id="board" hidden><div class="bh"><h2>Leaderboard</h2><button class="ghost" id="new">New game</button></div><ol id="list"></ol></section>
+</main>
+<section id="show" role="dialog" aria-modal="true" aria-label="Score" hidden>
+<div id="pn"></div><div id="big" aria-live="polite"></div><div id="out">out of 10</div><div id="line"></div>
+<div id="act"><button id="next">Next player</button><button id="fix">Fix a score</button></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='mehfil-judges';
+let st={name:'',s:[0,0,0],list:[],edit:0};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.list)&&Array.isArray(o.s))st=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const sum=s=>s[0]+s[1]+s[2],avg=t=>{const a=(t/3).toFixed(1);return a==='10.0'?'10':a};
+const LINES=[[30,'Perfect! Oscar le aao!'],[27,'Full paisa vasool!'],[24,'Superhit!'],[21,'Taaliyan bajti rehni chahiye!'],[15,'Picture abhi baaki hai!'],[0,'Himmat ke full marks!']];
+let timer=0,sure=0;
+function judges(){
+  $('judges').innerHTML=st.s.map((v,j)=>v?`<div class="j ok"><h3>Judge ${j+1}</h3><p>Score locked</p><button data-j="${j}" data-v="0">Change</button></div>`
+    :`<div class="j"><h3>Judge ${j+1}</h3><div class="n">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-j="${j}" data-v="${n}" aria-label="Judge ${j+1} gives ${n}">${n}</button>`).join('')}</div></div>`).join('');
+  const left=st.s.filter(v=>!v).length;$('go').disabled=!!left;
+  $('go').textContent=left?`Waiting for ${left} judge${left>1?'s':''}`:'Show the score';
+}
+function board(){
+  const l=[...st.list].sort((a,b)=>b.t-a.t);$('board').hidden=!l.length;$('list').replaceChildren(...l.map(p=>{
+    const r=1+l.filter(q=>q.t>p.t).length,li=document.createElement('li');if(r===1)li.className='top';
+    li.innerHTML='<span></span><span class="nm"></span><b></b><button>×</button>';
+    li.children[0].textContent=r;li.children[1].textContent=p.name;li.children[2].textContent=avg(p.t);
+    li.children[3].setAttribute('aria-label','Remove '+p.name);
+    li.children[3].onclick=()=>{st.list=st.list.filter(q=>q.id!==p.id);if(st.edit===p.id)st.edit=0;save();board()};return li}));
+}
+$('judges').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.s[+b.dataset.j]=+b.dataset.v;save();judges()};
+$('name').oninput=e=>{st.name=e.target.value;save()};
+$('go').onclick=()=>{
+  const t=sum(st.s),old=st.list.find(p=>p.id===st.edit),name=st.name.trim()||(old&&old.name)||'Player '+(st.list.length+1);
+  if(old){old.name=name;old.t=t}else{st.edit=Date.now();st.list.push({id:st.edit,name,t})}
+  save();$('pn').textContent=name;$('line').textContent='';$('show').className='wait';$('show').hidden=false;$('main').inert=true;
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,end=Date.now()+(calm?0:2400);clearInterval(timer);
+  const big=$('big');big.setAttribute('aria-hidden','true');
+  timer=setInterval(()=>{
+    if(Date.now()<end){big.textContent=(Math.random()*9+1).toFixed(1);return}
+    clearInterval(timer);big.removeAttribute('aria-hidden');big.textContent=avg(t);$('show').className='done';$('line').textContent=LINES.find(x=>t>=x[0])[1];
+    board();$('next').focus({preventScroll:true});if(!calm&&t>=21)confetti();
+  },70);
+};
+function confetti(){
+  const c=['#fff6ea','#e6d2b4','#ff8a5c','#ffd23f','#ff5d8f'];
+  for(let k=0;k<70;k++){const i=document.createElement('i');i.className='c';i.style.cssText=`left:${Math.random()*100}%;background:${c[k%5]};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.7}s;--x:${Math.random()*200-100}px;--r:${Math.random()*1400-700}deg`;i.onanimationend=()=>i.remove();$('show').append(i)}
+}
+function close(){$('show').hidden=true;$('main').inert=false;document.querySelectorAll('i.c').forEach(i=>i.remove());judges();board();scrollTo(0,0)}
+$('next').onclick=()=>{st.name='';st.s=[0,0,0];st.edit=0;save();$('name').value='';close();$('name').focus({preventScroll:true})};
+$('fix').onclick=close;
+$('new').onclick=()=>{
+  if(!sure){sure=setTimeout(()=>{sure=0;$('new').textContent='New game'},4000);$('new').textContent='Tap again to clear all';return}
+  clearTimeout(sure);sure=0;$('new').textContent='New game';st={name:'',s:[0,0,0],list:[],edit:0};save();$('name').value='';judges();board();scrollTo(0,0);
+};
+$('name').value=st.name;judges();board();
+}
+</script></body></html>
