@@ -1,0 +1,60 @@
+// The dare chits. Edit the text freely; add new ones at the END of a list.
+const DARES = {
+  solo: [
+    'Spread your arms like Shah Rukh Khan and say, "Mujhe... kachra fekne jaana hai."',
+    'In Amitabh Bachchan\'s KBC voice, ask someone: "Chai ya coffee? Lock kiya jaaye?"',
+    'Be Gabbar and ask the room: "Kitne samose the?"',
+    'In Sunny Deol\'s full anger, complain that the WiFi is not working.',
+    'Do the Pushpa beard swipe and say, "Main bartan nahi dhoyega."',
+    'Be Nana Patekar and scold a cushion for being too soft.',
+    'Cry like a Bollywood maa: "Beta... tu tiffin wapas nahi laaya."',
+    'Give a slow-motion hero entry, then ask, "Bhaiya, washroom kidhar hai?"',
+    'Break up with your phone charger like the last scene of a sad film.',
+    'Be a news anchor: "Breaking news! Fridge se cake gayab!"',
+    'Do live cricket commentary on someone drinking water.',
+    'Be an auto driver who refuses to go to Patia.',
+    'Be the rishtewali aunty and praise a chair as the perfect match.',
+    'Sell a spoon like a teleshopping ad: "Lekin rukiye!"',
+    'Be a train announcer: this party is running 3 hours late.',
+    'Bargain for an empty glass like you are at Unit 1 Haat.',
+    'Be an airhostess and show everyone the emergency exits of this room.',
+    'Be a strict school principal and announce tomorrow\'s holiday.',
+    'Do the naagin dance for 10 seconds, with full confidence.',
+    'Dance like the uncle at every baraat.',
+    'Do garba to whatever song plays next.',
+    'Walk like a supermodel carrying two heavy sabzi bags.',
+    'Fly an invisible kite, and lose it dramatically.',
+    'Do 10 seconds of Zumba like a mummy in the colony park.',
+    'Sing "Happy Birthday" as a sad breakup song.',
+    'Read your last food order like emotional shayari. Everyone says "Wah wah!"',
+    'Give an award speech for "Best Person at Finishing Chips."',
+    'Say "Paani dena" in 3 moods: romantic, angry, scared.',
+    'Laugh like a Bollywood villain until someone else laughs.',
+    'Fake a phone call with your mummy: "Haan, main library mein hoon."'
+  ],
+  // [title, how many helpers, what happens]
+  scene: [
+    ['SRK ki Kachra Entry', 3, 'Hero opens their arms: "Mujhe kachra fekne jaana hai." Two people are the wind, waving tissues. One hums sad violin music.'],
+    ['Train Chhoot Gayi', 2, 'Hero runs for the train in slow motion. One is the train: "Chhuk chhuk!" One leans out: "Bhaag! Tera tiffin reh gaya!"'],
+    ['Gabbar ka Hisaab', 2, 'Hero is Gabbar: "Kitne samose the?" Two scared daakus blame each other for eating the last one.'],
+    ['Hospital Drama', 3, 'Hero is the doctor: "Inhe dawa ki nahi... biryani ki zaroorat hai." One is the patient, two are over-crying relatives.'],
+    ['Slow-Motion Fight', 2, 'Hero beats two goons without touching them. The goons fly back and make their own "Dhishoom!" sounds.'],
+    ['Saas-Bahu Serial', 3, 'Hero announces, "Maine chai mein cheeni nahi daali." Three family members give a shocked look, three times each.'],
+    ['Court Room', 3, 'Hero is accused of finishing all the chips. One lawyer attacks, one defends, and the judge gives a silly punishment.'],
+    ['Rishta Meeting', 3, 'Hero came to see the rishta. Two parents ask, "Beta, package kitna hai?" One nosy aunty only wants samosas.'],
+    ['Breaking News', 2, 'Hero is the anchor: "Party mein ice khatam!" One is the shouting reporter, one is the crying eyewitness.'],
+    ['Auto Wala', 2, 'Hero drives the auto. Two passengers bargain from ₹200 down to ₹20. Everyone bounces at every speed breaker.'],
+    ['Shaadi ka Photographer', 3, 'Hero gives weird poses: "Thoda smile... nahi, itna nahi!" Three people are the awkward family.'],
+    ['Viva Exam', 2, 'Hero has studied nothing. A strict professor asks, "Samosa triangle kyun hota hai?" A friend whispers wrong answers.'],
+    ['KBC Hot Seat', 2, 'Hero hosts like Amitabh: "Maggi kitne minute mein banti hai?" One is the contestant, one is the useless phone lifeline.'],
+    ['Mummy ne Pakad Liya', 2, 'Hero sneaks home at 3 AM. One is mummy waiting in the dark, one is the sibling making everything worse.'],
+    ['Baraat Aa Gayi', 0, 'Hero is the dulha or dulhan on an invisible ghodi. Everyone else is the band and the baraati uncles.'],
+    ['Flight Turbulence', 0, 'Hero is the pilot making silly announcements. Everyone shakes in their seats together.']
+  ],
+  surprise: [
+    ['Everyone\'s turn!', 'The whole room does the naagin dance.'],
+    ['Revenge!', 'Pick anyone in the room. They do the next dare for you.'],
+    ['Lucky you!', 'You are safe. Take a bow and enjoy the taaliyan.'],
+    ['Jodi!', 'Choose a partner and recreate a filmy train scene, without touching.']
+  ]
+};
