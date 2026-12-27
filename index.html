@@ -13,6 +13,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://nirvanta.github.io/mehfil/">
 <meta property="og:title" content="Mehfil. Strangers today. Stories tomorrow."><meta property="og:description" content="Stranger trips, private business parties, corporate parties and house parties in Bhubaneswar.">
 <meta property="og:image" content="https://nirvanta.github.io/mehfil/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>.wait body{visibility:hidden}</style><script>if (location.hash === '#launch') document.documentElement.classList.add('wait');</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,5 +106,6 @@
 <script src="events.js"></script>
 <script src="scene.js"></script>
 <script src="page.js"></script>
+<script>if (location.hash === '#launch') { const s = document.createElement('script'); s.src = 'launch.js'; s.onload = s.onerror = () => document.documentElement.classList.remove('wait'); document.body.append(s); }</script>
 </body>
 </html>
