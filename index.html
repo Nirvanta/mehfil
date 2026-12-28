@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Mehfil</title>
-<meta name="claude:search" content="Website for Mehfil, a community and private events team in Bhubaneswar. Scroll through stranger trips, private business parties, corporate parties and house parties as animated people gather, see the upcoming event, and start an event enquiry on WhatsApp. Dark ruby and champagne look.">
+<meta name="claude:search" content="Website for Mehfil, a community and private events team in Bhubaneswar. Scroll through stranger trips, private business parties and corporate parties as animated people gather, see the upcoming event, and start an event enquiry on WhatsApp. Dark ruby and champagne look.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mehfil brings the right people together in Bhubaneswar: stranger trips, private business parties, corporate parties and house parties.">
+<meta name="description" content="Mehfil brings the right people together in Bhubaneswar: stranger trips, private business parties and corporate parties.">
 <meta name="theme-color" content="#0b0607">
 <link rel="icon" href="logo-small.webp">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://nirvanta.github.io/mehfil/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://nirvanta.github.io/mehfil/">
-<meta property="og:title" content="Mehfil. Strangers today. Stories tomorrow."><meta property="og:description" content="Stranger trips, private business parties, corporate parties and house parties in Bhubaneswar.">
+<meta property="og:title" content="Mehfil. Strangers today. Stories tomorrow."><meta property="og:description" content="Stranger trips, private business parties and corporate parties in Bhubaneswar.">
 <meta property="og:image" content="https://nirvanta.github.io/mehfil/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>.wait body{visibility:hidden}</style><script>if (location.hash === '#launch') document.documentElement.classList.add('wait');</script>
 </head>
@@ -19,18 +19,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <a href="#top" aria-label="Mehfil, back to top"><img src="logo-small.webp" alt="Mehfil" width="300" height="191"></a>
-  <nav aria-label="Main"><a href="#trips">What we do</a><a href="#upcoming">Upcoming</a><a href="#plan">Plan an event</a></nav>
+  <nav aria-label="Main"><a href="trips/">Trips</a><a href="business-parties/">Business parties</a><a href="corporate-parties/">Corporate parties</a><a href="#upcoming">Upcoming</a></nav>
   <a class="btn" href="https://chat.whatsapp.com/HTNfl26AAvy0MSitMjEbv9?s=cl&amp;p=a&amp;iam=2">Join the community</a>
 </header>
 
 <main id="main">
-<div class="story" id="top">
+<div class="story" id="top" data-scenes="strangers trip table stage">
   <div class="stage" aria-hidden="true"><canvas id="c"></canvas><div class="shade"></div></div>
 
   <section class="hero" data-scene>
     <div class="mark"><img src="logo.webp" alt="Mehfil" width="1200" height="764"><i></i></div>
     <h1>Strangers today. <em>Stories tomorrow.</em></h1>
-    <p>We bring the right people together in Bhubaneswar, for trips, business evenings, team nights and parties.</p>
+    <p>We bring the right people together in Bhubaneswar, for trips, business evenings and team nights.</p>
     <a class="banner" href="#upcoming"><b data-status>Upcoming</b><span data-line>Mehfil Edition 001, Sunday 27 December</span></a>
   </section>
 
@@ -38,28 +38,21 @@
     <h2>Stranger trips</h2>
     <p class="big">Travel with a small group you haven’t met yet.</p>
     <p>We choose the people and plan the days. You bring a bag. The first trip is being planned, and the community will hear about it before anyone else.</p>
-    <a class="link" href="https://chat.whatsapp.com/HTNfl26AAvy0MSitMjEbv9?s=cl&amp;p=a&amp;iam=2">Hear about the first trip</a>
+    <a class="link" href="trips/">See how trips work</a>
   </div></section>
 
   <section class="chap" data-scene><div>
     <h2>Private business parties</h2>
     <p class="big">The right people around one good table.</p>
     <p>Client evenings, founder dinners, launch previews and partner meets. Tell us who should meet whom, and we plan the introductions before anyone sits down.</p>
-    <a class="link" href="#plan" data-type="Private business party">Plan a business party</a>
+    <a class="link" href="business-parties/">See how we plan it</a>
   </div></section>
 
   <section class="chap" data-scene><div>
     <h2>Corporate parties</h2>
     <p class="big">A team night people want to attend.</p>
     <p>Team socials, award nights, annual days and new joiner mixers. We seat departments together on purpose, and alcohol-free formats are always available.</p>
-    <a class="link" href="#plan" data-type="Corporate party">Plan a corporate party</a>
-  </div></section>
-
-  <section class="chap" data-scene><div>
-    <h2>House parties</h2>
-    <p class="big">Be a guest at your own party.</p>
-    <p>Birthdays, anniversaries, housewarmings and reunions, hosted at your place from the set-up to the clear-up.</p>
-    <a class="link" href="#plan" data-type="House party">Plan a house party</a>
+    <a class="link" href="corporate-parties/">See how we plan it</a>
   </div></section>
 </div>
 
@@ -84,7 +77,6 @@
     <fieldset><legend>What are you planning?</legend><div class="opts">
       <label><input type="radio" name="t" id="t1" value="Private business party"><span>Business party</span></label>
       <label><input type="radio" name="t" id="t2" value="Corporate party" checked><span>Corporate party</span></label>
-      <label><input type="radio" name="t" id="t3" value="House party"><span>House party</span></label>
       <label><input type="radio" name="t" id="t4" value="Something else"><span>Something else</span></label>
     </div></fieldset>
     <div class="row">
